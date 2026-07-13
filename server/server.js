@@ -38,9 +38,11 @@ async function startServer() {
 // Attach GraphQL to Express
   server.applyMiddleware({ app });
 // starts backend server.
-  app.listen(process.env.PORT, () => {
-    console.log(`Server running on port ${process.env.PORT}`);
-  });
+  const PORT = process.env.PORT || 4000;
+
+app.listen(PORT, "0.0.0.0", () => {
+  console.log(`Server running on port ${PORT}`);
+});
 }
 
 startServer();
